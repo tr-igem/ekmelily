@@ -328,3 +328,7 @@ Version 3.13 (20 August 2023)
 2026-07-04:
 - ekmel-main.ily: Fix "\ekmelic-char-text" to draw the replaced chord
   accidentals also in path mode.
+
+2026-12-13:
+- ekmel-main.ily: "ekm:chord-acc-set!" now detects "\text-accidental"
+  for LP 2.27 (issue #19).

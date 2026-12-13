@@ -678,6 +678,11 @@ ekmelicUserStyle = #ekmUserStyle
 #(define (ekm:chord-acc-set! text super)
   (if (list? text)
     (cond
+      ((eq? text-accidental-markup (car text))
+        (set-car! text override-markup)
+        (set-cdr! text
+          `((style . ,(if super 'super 'chord))
+            (,ekmelic-char-text-markup ,(second text)))))
       ((and (eq? (if (ly:version? < '(2 26)) raise-markup translate-scaled-markup)
                  (car text))
             (pair? (third text))
